@@ -1,7 +1,10 @@
 from sqlmodel import SQLModel, Field
+from typing import Optional
+from datetime import datetime
 
 class Issue(SQLModel, table=True):
-	id: int | None = Field(default=None, primary_key=True)
+	id: Optional[int] = Field(default=None, primary_key=True)
 	title: str
 	description: str
-	status: str = "open"
+	status: str = Field(default="open")
+	created_at: datetime = Field(default_factory=datetime.utcnow)
